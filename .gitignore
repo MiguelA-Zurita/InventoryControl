@@ -1,0 +1,8 @@
+# ALTB
+.alpackages/
+.alcache/
+.altemplates/
+.altestrunner/
+.github/
+launch.json
+!app.json
