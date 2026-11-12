@@ -1,0 +1,32 @@
+{
+  "id": "6c447e9b-09fa-4da9-ab00-d046cfa40d7a",
+  "name": "Inventory Control",
+  "publisher": "Miguel Angel Zurita",
+  "version": "1.0.0.0",
+  "brief": "A simple inventory control application.",
+  "description": "This application helps manage inventory for product lots with expiry date, quarantine and quality controls.",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [],
+  "platform": "1.0.0.0",
+  "application": "29.0.0.0",
+  "idRanges": [
+    {
+      "from": 50100,
+      "to": 50149
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "18.0",
+  "features": [
+    "NoImplicitWith",
+    "TranslationFile"
+  ]
+}
