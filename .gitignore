@@ -4,5 +4,7 @@
 .altemplates/
 .altestrunner/
 .github/
+.vscode/
+.snapshots/
 launch.json
-!app.json
+*.app
