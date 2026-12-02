@@ -7,4 +7,5 @@
 .vscode/
 .snapshots/
 launch.json
+docs/*
 *.app
