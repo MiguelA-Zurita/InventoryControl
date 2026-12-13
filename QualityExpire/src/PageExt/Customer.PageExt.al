@@ -1,4 +1,4 @@
-pageextension 50100 "MZRQE Customer" extends "Customer Card"
+pageextension 50100 "MZRQE Customer" extends "Customer List"
 {
     trigger OnOpenPage()
     begin
