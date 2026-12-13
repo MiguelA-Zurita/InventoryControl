@@ -3,7 +3,6 @@
 .alcache/
 .altemplates/
 .altestrunner/
-.github/
 .vscode/
 .snapshots/
 launch.json
