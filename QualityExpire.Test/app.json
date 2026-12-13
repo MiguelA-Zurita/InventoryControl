@@ -22,6 +22,13 @@
       "name": "Any",
       "id": "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
       "version": "22.0.0.0"
+    },
+    {
+
+      "id": "6c447e9b-09fa-4da9-ab00-d046cfa40d7a",
+      "name": "Quality & Expiry Control",
+      "publisher": "MZR",
+      "version": "1.0.0.0"
     }
   ],
   "screenshots": [],
