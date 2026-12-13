@@ -6,7 +6,7 @@
     "."
   ],
   "testFolders": [
-    "QualityExpire.Tests"
+    "QualityExpire.Test"
   ],
   "bcptTestFolders": [],
   "useCompilerFolder": false,
