@@ -11,8 +11,8 @@
   "url": "https://github.com/MiguelA-Zurita/InventoryControl",
   "logo": "",
   "dependencies": [],
-  "platform": "29.1.0.0",
-  "application": "29.1.0.0",
+  "platform": "29.0.58863.0",
+  "application": "29.1.57326.58895",
   "idRanges": [
     {
       "from": 50100,
