@@ -6,5 +6,16 @@
 .vscode/
 .snapshots/
 launch.json
-docs/*
+# Version only Markdown documentation, not generated or local assets.
+docs/**
+!docs/**/
+!docs/**/*.md
 *.app
+
+# Local credentials and certificates must not be versioned.
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
