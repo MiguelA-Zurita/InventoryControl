@@ -8,20 +8,21 @@ No se ha cambiado esa infraestructura.
 
 ## Evidencia
 
-- **PASSED, histórico**: [CI #11](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49177989180),
-  commit `94c6964476bdb45ff1652b0a97e92fafca7ccd29`: el log de `Build`
-  registra `TestHelloWorldMessage Success` en sandbox español
-  `29.2.59433.59783`. La acción separada `Run Tests` se omite porque en esta
-  ejecución los tests se ejecutaron dentro de `Build`.
-- **NOT EXECUTED**: CI del HEAD `71d534055c317483aa5ded240ffc0a22906472f9`
-  y de los cambios locales. Frente a `94c6964`, ese commit solo elimina el
-  archivo versionado `QualityExpire/AppSourceCop.json`.
-- **PASSED, comunicado por AL Test**: tras la eliminación, recompilación
-  local primero de la app principal y después de la app de tests, con símbolos
-  29.1, CodeCop, UICop y PerTenantExtensionCop: código de salida `0` en ambas.
-  Ambas presentan la advertencia `AA0215` relativa al nombre de archivo; se
-  informó además `AA0247` de carácter informativo. No se ha repetido la
-  compilación ni inspeccionado su log en esta revisión.
+- **PASSED, histórico**: [CI 49359162074](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49359162074),
+  commit `9365cf2ab4ee5f0ffbafb75128630701c3e71423`: un test,
+  `TestHelloWorldMessage`, pasó en sandbox `29.2.59433.59821`. El test se
+  ejecutó dentro de `Build`; el paso separado `Run Tests` se omitió. Los
+  valores efectivos fueron `enableCodeCop: false`, `enableUICop: false` y
+  `enablePerTenantExtensionCop: true`.
+- **NOT EXECUTED**: CI para los cambios locales que proponen
+  `enableCodeCop: true` y `enableUICop: true` en `.AL-Go/settings.json`,
+  sin cambiar la configuración de PerTenantExtensionCop. La ejecución histórica
+  no valida esta configuración propuesta.
+- **PASSED, local**: AL Test compiló primero la app principal y después la app
+  de tests con símbolos 29.1, CodeCop, UICop y PerTenantExtensionCop: código
+  de salida `0` en ambas. Cada app presenta la advertencia `AA0215` relativa
+  al nombre de archivo y el aviso informativo `AA0247` sobre namespaces.
+  Esta compilación no valida la configuración efectiva del CI.
 - **NOT EXECUTED**: ejecución local del test; el archivo de configuración
   inspeccionado del runner no tiene URL de servicio ni contenedor remoto.
 - **NOT EXECUTED**: ejecución de tests contra el objetivo OnPrem 29.1. El

@@ -28,24 +28,27 @@ No se ha comprobado que se hayan desactivado reglas individuales.
 
 ## CI existente
 
-`.AL-Go/settings.json` identifica ambas carpetas. Sus opciones
-`enableCodeCop` y `enableUICop` están activadas en cambios locales sin commit;
-no estaban en la configuración versionada de la ejecución CI histórica
-`94c6964`, por lo que esa ejecución no validó dichos cambios.
-AL-Go v10.1 activa PerTenantExtensionCop por defecto para `type: PTE`;
-según la documentación anterior, AppSourceCop no estaba activo en CI.
-El usuario ha comunicado su eliminación y el archivo
-`QualityExpire/AppSourceCop.json` estaba versionado en `94c6964` y fue eliminado
-en el commit local `71d534055c317483aa5ded240ffc0a22906472f9`. Ya no está en
-disco y no se recrea. Esto no demuestra la desactivación de reglas individuales.
-La ejecución aislada indicada no demuestra que AppSourceCop sea incompatible
-con PTE. La configuración efectiva puede verse afectada por variables AL-Go de
-organización o repositorio y no se ha verificado con una nueva ejecución.
+`.AL-Go/settings.json` identifica ambas carpetas y propone explícitamente
+`enableCodeCop: true` y `enableUICop: true` en los cambios locales; no modifica
+la configuración de PerTenantExtensionCop.
+
+La [ejecución histórica 49359162074](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49359162074)
+del commit `9365cf2` terminó **PASSED** con un test satisfactorio en sandbox
+`29.2.59433.59821`. Sus valores efectivos fueron `enableCodeCop: false`,
+`enableUICop: false` y `enablePerTenantExtensionCop: true`. No valida la
+configuración local propuesta: CI para los cambios locales está **NOT EXECUTED**.
+Las variables AL-Go de organización o repositorio pueden afectar a la
+configuración efectiva; debe comprobarse en la próxima ejecución.
+
+`QualityExpire/AppSourceCop.json` fue eliminado en el commit `71d5340`.
+Esto no demuestra la desactivación de reglas individuales ni que AppSourceCop
+sea incompatible con PTE.
 
 El workflow `.github/workflows/CICD.yaml` construye con AL-Go y genera
-artefactos; se dispara manualmente o mediante push según sus filtros. Una
-ejecución anterior usó sandbox 29.2, no el objetivo OnPrem 29.1. El workflow
+artefactos; se dispara manualmente o mediante push según sus filtros. El
+sandbox 29.2 de la ejecución histórica no es el objetivo OnPrem 29.1. El workflow
 puede utilizar secretos de GitHub para funciones opcionales como firma,
 licencia o despliegue; se gestionan en GitHub, nunca como valores en archivos
-versionados. No se han configurado secretos ni activado despliegues.
+versionados. No se ha verificado la configuración externa de secretos.
+No se han activado despliegues en esta fase.
 Véase [testing.md](testing.md) para el estado y la evidencia.

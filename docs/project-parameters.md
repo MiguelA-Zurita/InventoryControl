@@ -20,12 +20,12 @@ El objetivo aprobado es PTE OnPrem 29.1
 `target` explícitamente: no se ha modificado para esta fase. El prefijo previsto
 `MZRQE` figura en la extensión de página existente; anteriormente se documentó
 también en `QualityExpire/AppSourceCop.json`, archivo versionado en `94c6964` y
-eliminado en el commit local `71d534055c317483aa5ded240ffc0a22906472f9`.
+eliminado en el commit `71d534055c317483aa5ded240ffc0a22906472f9`.
 Ya no está en disco. No se ha aprobado un cambio de prefijo ni de rango.
 
 ## Repositorio y decisiones pendientes
 
-- Rama local actual comprobada: `feature/configure-algo-tests`.
+- Rama local actual comprobada: `main`.
 - Política de versionado: pendiente de decisión.
 - Método de publicación en sandbox: pendiente de decisión.
 
@@ -45,8 +45,8 @@ Ya no está en disco. No se ha aprobado un cambio de prefijo ni de rango.
 ## CI y pruebas
 
 GitHub Actions usa AL-Go para un proyecto PTE, con país `es`, app principal
-`QualityExpire` y test app `QualityExpire.Test`. La ejecución CI
-[#11](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49177989180)
-del commit `94c6964476bdb45ff1652b0a97e92fafca7ccd29` pasó en sandbox
-`29.2.59433.59783`; no valida el objetivo OnPrem 29.1 ni cambios posteriores.
+`QualityExpire` y test app `QualityExpire.Test`. La ejecución CI histórica
+[49359162074](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49359162074)
+del commit `9365cf2` pasó en sandbox `29.2.59433.59821`; no valida el objetivo
+OnPrem 29.1 ni los cambios locales.
 Véase [testing.md](testing.md). No se autorizan despliegues por estos parámetros.
