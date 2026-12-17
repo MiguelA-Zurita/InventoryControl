@@ -8,21 +8,18 @@ No se ha cambiado esa infraestructura.
 
 ## Evidencia
 
-- **PASSED, histórico**: [CI 49359162074](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49359162074),
-  commit `9365cf2ab4ee5f0ffbafb75128630701c3e71423`: un test,
-  `TestHelloWorldMessage`, pasó en sandbox `29.2.59433.59821`. El test se
-  ejecutó dentro de `Build`; el paso separado `Run Tests` se omitió. Los
-  valores efectivos fueron `enableCodeCop: false`, `enableUICop: false` y
-  `enablePerTenantExtensionCop: true`.
-- **NOT EXECUTED**: CI para los cambios locales que proponen
-  `enableCodeCop: true` y `enableUICop: true` en `.AL-Go/settings.json`,
-  sin cambiar la configuración de PerTenantExtensionCop. La ejecución histórica
-  no valida esta configuración propuesta.
+- **PASSED, histórico**: [CI 49376495289](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49376495289),
+  commit `7057a47f41c4f73cff2501ab1a2c7dc3f26b6e91`: `Build` compiló
+  ambas apps en sandbox `29.2.59433.59821/es` con CodeCop, UICop y
+  PerTenantExtensionCop activos. `TestHelloWorldMessage` pasó: 1/1,
+  0 fallidos y 0 omitidos. El test se ejecutó dentro de `Build`; el paso
+  separado `Run Tests` se omitió. Los trabajos `Deploy` y `Deliver` se omitieron.
+  Esta ejecución no valida código ni cambios posteriores a ese commit.
 - **PASSED, local**: AL Test compiló primero la app principal y después la app
   de tests con símbolos 29.1, CodeCop, UICop y PerTenantExtensionCop: código
   de salida `0` en ambas. Cada app presenta la advertencia `AA0215` relativa
   al nombre de archivo y el aviso informativo `AA0247` sobre namespaces.
-  Esta compilación no valida la configuración efectiva del CI.
+  Esta compilación local no sustituye la evidencia del CI.
 - **NOT EXECUTED**: ejecución local del test; el archivo de configuración
   inspeccionado del runner no tiene URL de servicio ni contenedor remoto.
 - **NOT EXECUTED**: ejecución de tests contra el objetivo OnPrem 29.1. El

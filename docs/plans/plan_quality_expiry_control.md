@@ -125,7 +125,7 @@ AppSourceCop no es una exigencia del objetivo actual. Su ejecución aislada hist
 del 14 de diciembre de 2026 fue **FAILED**; véase [DEC-001](../decisions.md#dec-001--objetivo-pte-onprem).
 La eliminación comunicada por el usuario no implica que se hayan desactivado
 reglas individuales ni que AppSourceCop sea incompatible con PTE. La
-configuración efectiva del CI sigue sujeta a verificación.
+configuración efectiva debe verificarse para cada ejecución pertinente.
 
 No se podrán desactivar reglas sin:
 
@@ -390,6 +390,26 @@ Cada decisión registrada en `docs/decisions.md` incluirá:
 # 8. Fases
 
 ## Fase 0: Descubrimiento y preparación
+
+### Estado: PARCIAL (14 de diciembre de 2026)
+
+- **PASSED**, evidencia histórica: [CI 49376495289](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49376495289)
+  sobre `7057a47f41c4f73cff2501ab1a2c7dc3f26b6e91`: `Build` compiló
+  ambas apps con CodeCop, UICop y PerTenantExtensionCop activos y ejecutó
+  `TestHelloWorldMessage` (1/1, 0 fallidos, 0 omitidos) en sandbox
+  `29.2.59433.59821/es`. El paso separado `Run Tests` y los trabajos `Deploy`
+  y `Deliver` se omitieron. No acredita ejecución OnPrem 29.1 ni cambios
+  posteriores al commit.
+- **NOT EXECUTED**: validación de ejecución en OnPrem 29.1. La revisión de
+  secretos fue limitada y no exhaustiva, por lo que no acredita por sí sola
+  el criterio de ausencia de secretos versionados.
+- **Observaciones de revisión pendientes**: riesgo medio por `paths-ignore`
+  para workflows y por referencias de acciones mediante tags en lugar de SHA;
+  riesgo bajo por el HelloWorld preexistente. Su tratamiento requiere revisión
+  y decisión; esta nota no modifica configuración ni código.
+- Pendientes la política de versionado, el método de publicación en sandbox,
+  la verificación de los criterios de salida y la aprobación correspondiente.
+  La fase no está completada y no se inicia la Fase 1.
 
 ### Objetivo
 

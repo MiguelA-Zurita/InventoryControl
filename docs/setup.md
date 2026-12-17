@@ -28,17 +28,17 @@ No se ha comprobado que se hayan desactivado reglas individuales.
 
 ## CI existente
 
-`.AL-Go/settings.json` identifica ambas carpetas y propone explícitamente
-`enableCodeCop: true` y `enableUICop: true` en los cambios locales; no modifica
-la configuración de PerTenantExtensionCop.
+`.AL-Go/settings.json` identifica ambas carpetas y declara explícitamente
+`enableCodeCop: true` y `enableUICop: true`.
 
-La [ejecución histórica 49359162074](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49359162074)
-del commit `9365cf2` terminó **PASSED** con un test satisfactorio en sandbox
-`29.2.59433.59821`. Sus valores efectivos fueron `enableCodeCop: false`,
-`enableUICop: false` y `enablePerTenantExtensionCop: true`. No valida la
-configuración local propuesta: CI para los cambios locales está **NOT EXECUTED**.
+La [ejecución 49376495289](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49376495289)
+del commit `7057a47f41c4f73cff2501ab1a2c7dc3f26b6e91` terminó **PASSED**
+en sandbox `29.2.59433.59821/es`. Sus valores efectivos incluyeron CodeCop,
+UICop y PerTenantExtensionCop activos; `Build` compiló ambas apps y ejecutó
+un test satisfactorio. El paso separado `Run Tests`, así como los trabajos
+`Deploy` y `Deliver`, se omitieron. La ejecución no valida cambios posteriores.
 Las variables AL-Go de organización o repositorio pueden afectar a la
-configuración efectiva; debe comprobarse en la próxima ejecución.
+configuración efectiva; debe comprobarse en cada ejecución pertinente.
 
 `QualityExpire/AppSourceCop.json` fue eliminado en el commit `71d5340`.
 Esto no demuestra la desactivación de reglas individuales ni que AppSourceCop
@@ -46,7 +46,7 @@ sea incompatible con PTE.
 
 El workflow `.github/workflows/CICD.yaml` construye con AL-Go y genera
 artefactos; se dispara manualmente o mediante push según sus filtros. El
-sandbox 29.2 de la ejecución histórica no es el objetivo OnPrem 29.1. El workflow
+sandbox 29.2 de esta ejecución no es el objetivo OnPrem 29.1. El workflow
 puede utilizar secretos de GitHub para funciones opcionales como firma,
 licencia o despliegue; se gestionan en GitHub, nunca como valores en archivos
 versionados. No se ha verificado la configuración externa de secretos.

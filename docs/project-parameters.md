@@ -45,8 +45,10 @@ Ya no está en disco. No se ha aprobado un cambio de prefijo ni de rango.
 ## CI y pruebas
 
 GitHub Actions usa AL-Go para un proyecto PTE, con país `es`, app principal
-`QualityExpire` y test app `QualityExpire.Test`. La ejecución CI histórica
-[49359162074](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49359162074)
-del commit `9365cf2` pasó en sandbox `29.2.59433.59821`; no valida el objetivo
-OnPrem 29.1 ni los cambios locales.
+`QualityExpire` y test app `QualityExpire.Test`. La ejecución
+[49376495289](https://github.com/MiguelA-Zurita/InventoryControl/actions/runs/49376495289)
+del commit `7057a47f41c4f73cff2501ab1a2c7dc3f26b6e91` pasó en sandbox
+`29.2.59433.59821/es`, con CodeCop, UICop y PerTenantExtensionCop activos
+y un test satisfactorio ejecutado en `Build`. No valida ejecución en el
+objetivo OnPrem 29.1 ni cambios posteriores al commit.
 Véase [testing.md](testing.md). No se autorizan despliegues por estos parámetros.
